@@ -119,7 +119,21 @@ public class Glossary {
 	}
 	
 	public void saveToFile(String outputPath) throws IOException {
-		
+		try (java.io.BufferedWriter writer = 
+			 new java.io.BufferedWriter(new java.io.Filewriter(outputPath))) {
+
+			for (Map.Entry<String, List<DefinitionEntry>> wordEntry : dictionary.entrySet()) {
+				String word = wordEntry.getKey();
+
+				List<DefinitionEntry> entries = new ArrayList<>(wordEntry.getValue());
+				Collections.sort(entries);
+
+				for (DefinitionEntry entry : entries) {
+					writer.write(word + ": :" + entry.getPartOfSpeech()
+								 + ": :" + entry.getDefinition());
+					writer.newLine();
+				}
+			}
 	}
 	
 	/**
