@@ -24,7 +24,7 @@ public class Main {
 			boolean running = true;
 			while (running) {
 				printMenu();
-	            String input = console.nextLine().trim(); // what does .trim do
+	            String input = console.nextLine().trim();
 	            int choice;
 	            try {
 	            	choice = Integer.parseInt(input);
