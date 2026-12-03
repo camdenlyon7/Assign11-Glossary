@@ -171,5 +171,143 @@ public class Main {
 		String endWord = console.nextLine().trim();
 		glossary.printWordsInRange(startWord, endWord);
 	}
+
+/**
+  *
+  *@param console Scanner used to read input
+  *@param glossary the glossary to save
+  */
+
+	private static void handleSaveDictionary(Scanner console, Glossary glossary) {
+		System.out.print("Enter file name: ");
+		String outputPath = console.nextLine().trim();
+
+		try {
+			glossary.saveToFile(outputPath);
+			System.out.println("Dictionary saved successfully.");
+		} catch (IOException e) {
+			System.out.println("Error saving dictionary: " + e.getMessage());
+		}
+	}
+/**
+  *
+  *@param console Scanner used to read input
+  *@param glossary the glossary to save
+  */
+
+	private static void handleAddDefinition(Scanner console, Glossary glossary) {
+		System.out.print("Enter word: ");
+		String word = console.nextLine().trim();
+
+		System.out.print("Enter part of speech: ");
+		String partOfSpeech = console.nextLine().trim();
+
+		System.out.print("Enter definition: ");
+		String definition = console.nextLine().trim();
+
+		String[] validParts = {
+			"noun", "verb", "adj", "adv",
+			"pron", "prep", "conj", "interj"
+		};
+
+		boolean valid = false;
+
+		for (String part : validParts) {
+			if (part.equals(partofSpeech)) {
+				valid = true;
+				break;
+			}
+		}
+
+		if (!valid) {
+			System.out.println("Invalid part of speech.");
+			return;
+		}
+
+		glossary.addDefinition(word, partOfSpeech, definition);
+		System.out.println("Definition added successfully.");
+	}
+/**
+  *
+  *@param console Scanner used to read input
+  *@param glossary the glossary to save
+  */
+
+	private static void handledeleteDefinition(Scanner console, Glossary glossary) {
+		System.out.print("Select a word: ");
+		String word = console.nextLine().trim();
+
+		List<DefinitionEntry> entries = glossary.getEntries(word);
+
+		if (entries == null || entries.isEmpty()) {
+			System.out.println("Word not found.");
+			return;
+		}
+
+		for (int i = 0; i < entries.size(); i++) {
+			System.out.println((i + 1) + ". " + entries.get(i));
+		}
+
+		System.out.print("Select a definition to delete: ");
+
+		try {
+			int choice = Integer.parseInt(console.nextLine().trim());
+
+			if (choice < 1 || choice > entries.size()) {
+				System.out.println("Invalid selection.");
+				return;
+			}
+
+			glossary.deleteDefinition(word, entries.get(choice - 1));
+			System.out.println("Definition deleted successfully.");
+
+		} catch (NumberFormatException e) {
+			System.out.println("Invalid selection.");
+
+		}
+/**
+  *
+  *@param console Scanner used to read input
+  *@param glossary the glossary to save
+  */
+		private static void handleUpdateDefinition(Scanner console, Glossary glossary) {
+			System.out.print("Select a word: ");
+			String word = console.nextLine().trim();
+
+			List<DefinitionEntry> entries = glossary.getEntries(word);
+
+			if (entries == null || entries.isEmpty()) {
+				System.out.println("Word not found.");
+				return;
+			}
+
+			for (int i = 0; i < entries.size(); i++) {
+				System.out.println((i + 1) + ". " + entries.get(i));
+			}
+
+			System.out.print("Select a definition to update: ");
+
+			try {
+				int choice = Integer.parseInt(console.nextLIne().Trim());
+
+				if (choice < 1 || choice > entries.size()) {
+					System.out.print("Invalid selection.");
+					return;
+				}
+
+				System.out.print("Enter new definition: ");
+				String newDefinition = console.nextLine().trim();
+
+				glosary.updateDefinition(word, entries.get(choice - 1), newDefinition);
+
+				System.out.println("Definition updated successfully.");
+
+			} catch (NumberFormatException e) {
+				System.out.println("Invalid selection.");
+			}
+		}
+		
+	
+	
 	
 }
